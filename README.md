@@ -41,7 +41,52 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int day, month, year;
+    int maxDays;
+
+    // Read the date in DD/MM/YYYY format
+    printf("Enter a date (DD/MM/YYYY): ");
+    if (scanf("%d/%d/%d", &day, &month, &year) != 3) {
+        printf("Invalid input format.\n");
+        return 1;
+    }
+
+    // Check valid year and month range
+    if (year < 1 || month < 1 || month > 12) {
+        printf("Invalid Date\n");
+        return 0;
+    }
+
+    // Determine the maximum number of days in the given month
+    if (month == 2) {
+        // Leap year check: divisible by 400, OR divisible by 4 and not 100
+        if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)) {
+            maxDays = 29;
+        } else {
+            maxDays = 28;
+        }
+    } else if (month == 4 || month == 6 || month == 9 || month == 11) {
+        maxDays = 30;
+    } else {
+        maxDays = 31;
+    }
+
+    // Validate the day against the month's allowed range
+    if (day >= 1 && day <= maxDays) {
+        printf("Valid Date\n");
+    } else {
+        printf("Invalid Date\n");
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="811" height="257" alt="Screenshot 2026-12-15 131223" src="https://github.com/user-attachments/assets/a1adab62-22e1-4576-8461-055fb12b6b57" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +230,66 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include <stdio.h>
+
+// Parameterized function without return value
+void spiralPrint(int rows, int cols, int mat[4][4]) {
+    int top = 0, bottom = rows - 1;
+    int left = 0, right = cols - 1;
+
+    printf("Spiral Order: ");
+
+    while (top <= bottom && left <= right) {
+        // 1. Traverse from left to right along the top row
+        for (int i = left; i <= right; i++) {
+            printf("%d ", mat[top][i]);
+        }
+        top++;
+
+        // 2. Traverse from top to bottom along the right column
+        for (int i = top; i <= bottom; i++) {
+            printf("%d ", mat[i][right]);
+        }
+        right--;
+
+        // 3. Traverse from right to left along the bottom row
+        if (top <= bottom) {
+            for (int i = right; i >= left; i--) {
+                printf("%d ", mat[bottom][i]);
+            }
+            bottom--;
+        }
+
+        // 4. Traverse from bottom to top along the left column
+        if (left <= right) {
+            for (int i = bottom; i >= top; i--) {
+                printf("%d ", mat[i][left]);
+            }
+            left++;
+        }
+    }
+    printf("\n");
+}
+
+int main() {
+    int matrix[4][4];
+
+    printf("Enter the elements of the 4x4 matrix:\n");
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    // Function call
+    spiralPrint(4, 4, matrix);
+
+    return 0;
+}
+
 # Output:
+<img width="722" height="347" alt="Screenshot 2026-12-15 131611" src="https://github.com/user-attachments/assets/094a0c58-84e1-4193-b13d-5cbde95beda1" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +324,47 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+
+// User-defined parameterized function without return
+void capitalizeFirstAndLast(char str[]) {
+    int len = strlen(str);
+
+    for (int i = 0; i < len; i++) {
+        // Skip spaces
+        if (str[i] == ' ') {
+            continue;
+        }
+
+        // Convert to uppercase if it's the first character of the string,
+        // last character of the string, right after a space, or right before a space
+        if (i == 0 || i == len - 1 || str[i - 1] == ' ' || str[i + 1] == ' ') {
+            str[i] = toupper(str[i]);
+        }
+    }
+
+    printf("Modified string: %s\n", str);
+}
+
+int main() {
+    char str[100];
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    // Remove the trailing newline character added by fgets
+    str[strcspn(str, "\n")] = '\0';
+
+    // Function call passing the string as an argument
+    capitalizeFirstAndLast(str);
+
+    return 0;
+}
 # Output:
+<img width="740" height="260" alt="Screenshot 2026-12-15 132128" src="https://github.com/user-attachments/assets/baa814f3-2d10-4eee-8166-d43dee3c9250" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
