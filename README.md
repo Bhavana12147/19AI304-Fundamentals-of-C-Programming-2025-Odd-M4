@@ -134,7 +134,43 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+// Function declarations (prototypes)
+int max(int a, int b);
+int min(int a, int b);
+
+int main() {
+    int num1, num2, maximum, minimum;
+
+    // Read two numbers from the user
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    // Function calls with arguments and storing return values
+    maximum = max(num1, num2);
+    minimum = min(num1, num2);
+
+    // Display the results
+    printf("Maximum = %d\n", maximum);
+    printf("Minimum = %d\n", minimum);
+
+    return 0;
+}
+
+// User-defined function to find the maximum of two numbers
+int max(int a, int b) {
+    return (a > b) ? a : b;
+}
+
+// User-defined function to find the minimum of two numbers
+int min(int a, int b) {
+    return (a < b) ? a : b;
+}
+
 # Output:
+<img width="706" height="327" alt="Screenshot 2026-12-15 132719" src="https://github.com/user-attachments/assets/ca6b93e8-8cfe-4d4e-898f-0c5b909be7a4" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -182,7 +218,40 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include <stdio.h>
+
+// Function to convert Celsius to Fahrenheit
+double celsiusToFahrenheit(double celsius) {
+    return (celsius * 9.0 / 5.0) + 32.0;
+}
+
+// Function to convert Fahrenheit to Celsius
+double fahrenheitToCelsius(double fahrenheit) {
+    return (fahrenheit - 32.0) * 5.0 / 9.0;
+}
+
+int main() {
+    double celsiusInput, fahrenheitInput;
+    double convertedToF, convertedToC;
+
+    // Input and conversion: Celsius to Fahrenheit
+    printf("Enter temperature in Celsius: ");
+    scanf("%lf", &celsiusInput);
+    convertedToF = celsiusToFahrenheit(celsiusInput);
+    printf("%.2f Celsius = %.2f Fahrenheit\n\n", celsiusInput, convertedToF);
+
+    // Input and conversion: Fahrenheit to Celsius
+    printf("Enter temperature in Fahrenheit: ");
+    scanf("%lf", &fahrenheitInput);
+    convertedToC = fahrenheitToCelsius(fahrenheitInput);
+    printf("%.2f Fahrenheit = %.2f Celsius\n", fahrenheitInput, convertedToC);
+
+    return 0;
+}
+
 # Output:
+<img width="780" height="446" alt="Screenshot 2026-12-15 132856" src="https://github.com/user-attachments/assets/77f15cd9-aeb1-4179-bb8e-911b984c4e89" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
